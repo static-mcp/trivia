@@ -1,0 +1,13 @@
+{
+  "name": "trivia",
+  "description": "Multiple-choice trivia questions. Filter by topic and difficulty; exclude ids you've already asked.",
+  "license": "Example data: AI-generated questions from the worktree-agent bank. Licence to be decided before wider publication.",
+  "idField": "id",
+  "shardBy": "topic",
+  "fields": {
+    "topic": { "type": "string", "description": "Topic name (one shard per topic)" },
+    "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+    "quality": { "type": "number", "description": "3 great, 2 good, 1 weak" },
+    "source": { "type": "string" }
+  }
+}

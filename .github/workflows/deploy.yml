@@ -1,0 +1,16 @@
+name: Deploy
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: "0 6 * * 1" }]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: static-mcp/static-mcp@v1
+      - id: d
+        uses: actions/deploy-pages@v4
