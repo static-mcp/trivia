@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "trivia": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@static-mcp/server",
+        "https://static-mcp.github.io/trivia"
+      ]
+    }
+  }
+}

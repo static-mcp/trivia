@@ -1,0 +1,9 @@
+{
+  "name": "trivia",
+  "version": "0.1.0",
+  "description": "Trivia questions from static-mcp/trivia: an MCP server plus a quiz-playing skill.",
+  "author": {
+    "name": "static-mcp"
+  },
+  "repository": "https://github.com/static-mcp/trivia"
+}

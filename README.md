@@ -6,6 +6,8 @@ Multiple-choice trivia questions, served read-only to agents through [@static-mc
 
 ## Use
 
+As a Claude Code plugin (MCP server + quiz skill): add this repo as a plugin marketplace/plugin, or use the MCP server alone:
+
     { "mcpServers": { "trivia": { "command": "npx", "args": ["-y", "@static-mcp/server", "https://static-mcp.github.io/trivia"] } } }
 
 Then `query_records {dataset:"trivia", where:{topic:["History"], difficulty:"hard"}, exclude_ids:[...], limit:10}`.

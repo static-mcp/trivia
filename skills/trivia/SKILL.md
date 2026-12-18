@@ -1,15 +1,15 @@
 ---
 name: trivia
-description: Run a multiple-choice trivia game using the static-mcp "trivia" dataset. Use when the user wants trivia questions, a quiz, or to be quizzed on a topic or difficulty.
+description: Run a multiple-choice trivia game using the trivia MCP server. Use when the user wants trivia questions, a quiz, or to be quizzed on a topic or difficulty.
 ---
 
 # Trivia
 
-Requires the trivia MCP server: `npx -y @static-mcp/server https://static-mcp.github.io/trivia` (see README).
+Uses the `trivia` MCP server (`query_records`, `describe_dataset`). Query rules are in the server's own instructions.
 
-1. Call `describe_dataset {dataset:"trivia"}` once to see the topics and difficulty counts.
-2. Load the blacklist of already-asked ids from `~/.static-mcp/trivia-asked.json` (a JSON array; treat missing as `[]`).
-3. Call `query_records` with `{dataset:"trivia", where:{topic:[...], difficulty:"easy|medium|hard"}, exclude_ids:<blacklist>, limit:10, random:true}`. Omit `where` keys the user didn't constrain. Topic names must match `describe_dataset` exactly.
-4. Ask one question at a time, shuffling `choices`. Reveal `answer` and, if present, `why`. Keep score.
-5. Append every asked question's `id` to the blacklist file, even if answered wrong.
-6. If `returned` is less than requested, tell the user the pool is running low and offer to widen the filters or reset the blacklist.
+1. Call `describe_dataset {dataset:"trivia"}` once to see topics and difficulty counts. Offer topics if the user didn't pick.
+2. Read the asked-ids blacklist from `.trivia/asked.json` in the current project (JSON array; missing means `[]`). If you can't read or write files, keep the list in the conversation and tell the user it won't persist.
+3. `query_records {dataset:"trivia", where:{...only what the user constrained}, exclude_ids:<blacklist>, limit:10, random:true}`.
+4. Ask one question at a time with shuffled choices. Reveal `answer` and `why` (if present) after they reply. Keep score.
+5. Add every asked `id` to the blacklist file, right or wrong.
+6. If `returned` < requested, say the pool is low and offer to widen filters or reset the blacklist.

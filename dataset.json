@@ -5,9 +5,25 @@
   "idField": "id",
   "shardBy": "topic",
   "fields": {
-    "topic": { "type": "string", "description": "Topic name (one shard per topic)" },
-    "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
-    "quality": { "type": "number", "description": "3 great, 2 good, 1 weak" },
-    "source": { "type": "string" }
-  }
+    "topic": {
+      "type": "string",
+      "description": "Topic name (one shard per topic)"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "quality": {
+      "type": "number",
+      "description": "3 great, 2 good, 1 weak"
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "instructions": "Multiple-choice trivia. Call describe_dataset first to see topics (exact, case-sensitive names) and difficulty counts. Then query_records with where {topic:[...], difficulty:\"easy|medium|hard\"}, exclude_ids (ids already asked), limit, random:true. Each record has id, question, choices, answer, why. Shuffle choices before showing; never reveal the answer early. If returned < limit the pool is running low: widen filters or reset the exclude list."
 }
